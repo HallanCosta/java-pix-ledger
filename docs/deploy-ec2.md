@@ -75,15 +75,15 @@ echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
 ## 3. Código e arquivo de ambiente
 
 ```bash
-git clone https://github.com/HallanCosta/fintech-asaas-ledger-lab.git
-cd fintech-asaas-ledger-lab
+git clone https://github.com/HallanCosta/java-pix-ledger.git
+cd java-pix-ledger
 ```
 
 Do seu computador, copie o arquivo de ambiente (nunca versionado):
 
 ```bash
 scp -i minha-chave.pem server/.env.production \
-  ubuntu@IP_PUBLICO_DA_EC2:~/fintech-asaas-ledger-lab/server/.env.production
+  ubuntu@IP_PUBLICO_DA_EC2:~/java-pix-ledger/server/.env.production
 ```
 
 Na EC2: `chmod 600 server/.env.production`. Conteúdo mínimo:
@@ -134,7 +134,7 @@ docker save fintech-asaas-ledger-lab-server:latest fintech-asaas-ledger-lab-web:
 Na EC2:
 
 ```bash
-cd fintech-asaas-ledger-lab
+cd java-pix-ledger
 docker compose -f docker-compose.prod.yml --env-file server/.env.production up -d --no-build
 ```
 
